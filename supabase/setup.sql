@@ -1,3 +1,9 @@
+-- ============================================================
+-- OBSOLETO: este proyecto migró de Supabase a Firebase Firestore
+-- (ver assets/js/photo-store.js y firebase/firestore.rules). Se deja
+-- este archivo solo como referencia histórica; no hace falta correrlo.
+-- ============================================================
+
 -- Mi Casa — "Dejá tu foto"
 -- Ejecutar este script UNA VEZ en: Supabase dashboard > tu proyecto >
 -- SQL Editor > New query > pegar todo esto > Run.

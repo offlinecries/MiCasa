@@ -1,0 +1,37 @@
+// Mi Casa — Reglas de Firestore para "Dejá tu foto" y "Armá tu cara".
+//
+// Pegar esto en: Firebase console > tu proyecto > Firestore Database >
+// pestaña "Rules" > reemplazar todo > Publish.
+//
+// Mismo criterio que antes tenían las policies de Supabase (ver
+// supabase/setup.sql, que queda solo como referencia histórica):
+//   - cualquier visitante, SIN login, puede LEER la colección entera
+//   - cualquier visitante puede CREAR un documento nuevo (dejar su foto)
+//   - cualquier visitante puede ACTUALIZAR la posición de CUALQUIER foto
+//     (mover la ventana en la mesa compartida), pero solo esos 4 campos
+//     (x, y, rotation, scale) — nunca filename/image_url/created_at
+//   - nadie puede BORRAR nada desde la web pública
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /visitor_photos/{photoId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if request.resource.data.diff(resource.data)
+                      .affectedKeys()
+                      .hasOnly(['x', 'y', 'rotation', 'scale']);
+      allow delete: if false;
+    }
+
+    match /visitor_faces/{faceId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if request.resource.data.diff(resource.data)
+                      .affectedKeys()
+                      .hasOnly(['x', 'y', 'rotation', 'scale']);
+      allow delete: if false;
+    }
+  }
+}
