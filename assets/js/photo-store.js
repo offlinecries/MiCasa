@@ -46,12 +46,12 @@
  * quién sincronizar).
  */
 var FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: ''
+  apiKey: 'AIzaSyD_h54thm2lCojESCGjjnUATUlpUYyLi_0',
+  authDomain: 'mi-casa-naza.firebaseapp.com',
+  projectId: 'mi-casa-naza',
+  storageBucket: 'mi-casa-naza.firebasestorage.app',
+  messagingSenderId: '137528801971',
+  appId: '1:137528801971:web:390852c16cf6dfe91a8ec6'
 };
 
 var firebaseReady = !!(window.firebase && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
