@@ -114,6 +114,16 @@
   animation: none;
 }
 
+/* nombre de la habitación centrado en la ventana mientras se agranda
+   (como en una de las primeras versiones de la home) — mismo look que
+   ya tenía el tap en celular, ahora también en el hover de compu */
+.hotspot:hover .hotspot-label {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #1C1C1A;
+  color: #c9c7c2;
+}
+
 @keyframes mc-enter {
   from { opacity: 0; transform: translateY(14px) scale(0.92); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
