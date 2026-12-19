@@ -773,6 +773,23 @@
         }, reduceMotion ? 0 : delay);
       }
 
+      // Chromium pinta un recuadro translúcido detrás del ícono mientras
+      // el elemento tiene mask-image puesto (bug de compositing — los
+      // pngs en sí son transparentes, se puede confirmar poniéndolos
+      // sueltos sin la mask). La mask solo hace falta MIENTRAS se anima
+      // el "dibujado" (frase-dibujar); una vez que terminó, se saca del
+      // todo y el recuadro desaparece — mismo criterio que settleRoomPngs
+      // de más arriba para .room-png.
+      rooms.forEach(function (room) {
+        var tilt = room.querySelector('.pasillo-tilt');
+        if (!tilt) return;
+        tilt.addEventListener('animationend', function (e) {
+          if (e.animationName !== 'frase-dibujar') return;
+          tilt.style.webkitMaskImage = 'none';
+          tilt.style.maskImage = 'none';
+        });
+      });
+
       if (reduceMotion || !('IntersectionObserver' in window)) {
         rooms.forEach(function (r) { openRoom(r, 0); });
       } else {
