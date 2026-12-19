@@ -735,27 +735,26 @@
       });
     })();
 
-    // ---------- 2.5) frase "tu kasa / es mi kasa": alterna sí/no sin
-    // parar ----------
-    // el png de la frase ahora trae un hueco entre las dos líneas
-    // reservado para esto; frasetukasamikasa-no.png es la misma frase
-    // con un "no" escrito ahí a mano (mismo hueco, no mueve nada más),
-    // así que el toggle de src nunca hace saltar el resto del dibujo.
+    // ---------- 2.5) frase "tu kasa / mi kasa": alterna tu-mi / mi-tu
+    // sin parar ----------
+    // son los dos mismos recortes del dibujo original (antes tenía las
+    // dos frases apiladas, una debajo de la otra) encuadrados igual,
+    // así el toggle de src no hace saltar el dibujo de lugar.
     (function fraseKasaAlterna() {
       var img = document.querySelector('.frase-deco--kasa');
       if (!img || reduceMotion) return;
 
-      var SRC_SI = 'assets/frases/frasetukasamikasa.png';
-      var SRC_NO = 'assets/frases/frasetukasamikasa-no.png';
+      var SRC_TU_MI = 'assets/frases/frasetukasamikasa.png';
+      var SRC_MI_TU = 'assets/frases/frasetukasamikasa-inversa.png';
 
-      // precargar las dos versiones para que el cambio de src no titile
-      // esperando la descarga la primera vez que toca mostrar el "no"
-      [SRC_SI, SRC_NO].forEach(function (src) { new Image().src = src; });
+      // precargar las dos versiones para que el toggle no titile
+      // esperando la descarga la primera vez que cambia
+      [SRC_TU_MI, SRC_MI_TU].forEach(function (src) { new Image().src = src; });
 
-      var mostrandoNo = false;
+      var invertida = false;
       setInterval(function () {
-        mostrandoNo = !mostrandoNo;
-        img.src = mostrandoNo ? SRC_NO : SRC_SI;
+        invertida = !invertida;
+        img.src = invertida ? SRC_MI_TU : SRC_TU_MI;
       }, 2200);
     })();
 
