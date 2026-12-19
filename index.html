@@ -735,6 +735,30 @@
       });
     })();
 
+    // ---------- 2.5) frase "tu kasa / es mi kasa": alterna sí/no sin
+    // parar ----------
+    // el png de la frase ahora trae un hueco entre las dos líneas
+    // reservado para esto; frasetukasamikasa-no.png es la misma frase
+    // con un "no" escrito ahí a mano (mismo hueco, no mueve nada más),
+    // así que el toggle de src nunca hace saltar el resto del dibujo.
+    (function fraseKasaAlterna() {
+      var img = document.querySelector('.frase-deco--kasa');
+      if (!img || reduceMotion) return;
+
+      var SRC_SI = 'assets/frases/frasetukasamikasa.png';
+      var SRC_NO = 'assets/frases/frasetukasamikasa-no.png';
+
+      // precargar las dos versiones para que el cambio de src no titile
+      // esperando la descarga la primera vez que toca mostrar el "no"
+      [SRC_SI, SRC_NO].forEach(function (src) { new Image().src = src; });
+
+      var mostrandoNo = false;
+      setInterval(function () {
+        mostrandoNo = !mostrandoNo;
+        img.src = mostrandoNo ? SRC_NO : SRC_SI;
+      }, 2200);
+    })();
+
     // ---------- 3) pasillo de habitaciones: reveal (mismo lenguaje que
     // las frases) + salida antes de navegar ----------
     (function pasillo() {
